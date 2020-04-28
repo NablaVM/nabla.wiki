@@ -1,6 +1,6 @@
 I am pretty resistant to adding new instructions at this point but if new instructions need to be made, this is how it is done. This is more for reference so when it needs to be done it gets done correctly. 
 
-References to where files are stored are accurate as of the writing of this document. (4/27/2020)
+References to where files are stored are accurate as of the writing of this document. (4/28/2020)
 
 0. Add the new instruction ID to /nabla/src/libc/vm/VmInstructions.h. It is important that the lower two bits of the instruction id are '00' A list of used instructions and available instructions can be found in the /docs directory. The reason for this is that the instructions are keyed off of 6 bits, with the lower two used to help identify what form that instruction takes so it can be decoded properly. 
 
@@ -8,7 +8,7 @@ References to where files are stored are accurate as of the writing of this docu
 
 2. Write a CPPUTest in that will help ensure that changes to the bytegen in the future don't break anything. The current tests for bytegen exist in /nabla/src/tests/bytegen. The test name should be similar to the tests that already exist (with the name of the new instruction in the file name post-fixed with the word 'Tests'). Obviously, these need to be added to the test's CMakeList as well.
 
-3. Update solace to handle the new instruction. A regex will need to be made to key off the instruction, and a corresponding function to validate the instruction will need to be made. Look in solace to see how it is done. Once the line syntax is validated, call into the bytgen object to construct the instruction. To queue it up for writing out to file, look to see how other methods do it. Be sure to add the instruction steps to the top of the source file to indicate the stages of completion for the new instruction. 
+3. Update assembler (/nabla/src/libcpp/assembler) to handle the new instruction. A regex will need to be made to key off the instruction, and a corresponding function to validate the instruction will need to be made. Look in the assembler to see how it is done. Once the line syntax is validated, call into the bytgen object to construct the instruction. To queue it up for writing out to file, look to see how other methods do it. Be sure to add the instruction steps to the top of the source file to indicate the stages of completion for the new instruction. 
 
 4. At this point, the new instruction should be parsed, generated, and the byte generation tested. The next piece is to go into /nabla/src/apps/solace/solace_code and write an asm file to showcase the new instructions. Run this through solace to ensure that the syntax checking is correct. 
 
