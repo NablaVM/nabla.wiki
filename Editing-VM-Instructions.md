@@ -1,4 +1,4 @@
-Editing ASM instructions shouldn't be done unless **absolutely ** necessary. [Read this](https://github.com/bosley/nabla/wiki/Adding-new-instructions) to see how adding new instructions works. Once you are familiar with how adding new instructions works, the steps to modify existing instructions are made clear. 
+Editing ASM instructions shouldn't be done unless **absolutely** necessary. [Read this](https://github.com/bosley/nabla/wiki/Adding-new-instructions) to see how adding new instructions works. Once you are familiar with how adding new instructions works, the steps to modify existing instructions are made clear. 
 
 0. Update bytegen, and the bytegen test
 1. Update solace
