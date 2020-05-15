@@ -37,11 +37,9 @@ Not all constants are shown here. Check out the [Nable Byte Code](https://github
 
 ```asm
 
-.double pi 3.14159    ; A double. This constant will be loaded into the global stack at index '0'
-.int64  answer 42     ; An 8-byte integer. This will be in the global stack at index '1'
+.double pi 3.14159    ; A double. 
+.int64  answer 42     ; An 8-byte integer. 
 
-; Strings are broken into 8-byte chunks and stored into global stack starting at the index they are defined with
-; a maximum size of 255 characters ( A maximum of 32 stack frames )
 .string myStr  "This is an example of a string." 
 
 .init main
@@ -65,26 +63,26 @@ Not all constants are shown here. Check out the [Nable Byte Code](https://github
     mov r9 $45 ; Put the number '45' into register 9
     mov r7 r9  ; Put value of r9 into r7 
 
-    push ls r9 ; Push the value from r9 into the local stack
+    pushw ls r9 ; Push the value from r9 into the local stack
 
     size r0 ls ; Get the number of frames in the local stack and store it in r0 (Should be 1 at this time)
 
-    pop r10 ls ; Pop the new value into a new register
+    popw r10 ls ; Pop the new value into a new register
 
-    push ls r9 ; Put r9 back into the local stack
+    pushw ls r9 ; Put r9 back into the local stack
 
     ; The next two instructions need to be done with care. If the stacks are indexed out of bounds, a fault will occur
 
     ldb r0 $0(ls) ; Load the value placed in without popping
 
-    stb $0(ls) r9 ; Place the value of a register into a stack.
+    stw $0(ls) r9 ; Place the value of a register into a stack.
 
-    ; In addition to using $N(ls), the stacks can be indexed by a register value for stb and ldb. 
+    ; In addition to using $N(ls), the stacks can be indexed by a register value for stw and ldw. 
 
     mov r0 $1
 
-    ldb r1 r0(ls) ; Loads local stack value at the index of the value in r0 (1)
-    stb r0(ls) r9 ; The same thing works with stb
+    ldw r1 r0(ls) ; Loads local stack value at the index of the value in r0 (1)
+    stw r0(ls) r9 ; The same thing works with stw
 
     ret
 >
